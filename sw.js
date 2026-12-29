@@ -1,10 +1,13 @@
-const CACHE_NAME = 'english-game-v5';
+const CACHE_NAME = 'english-game-v9';
 const ASSETS = [
   './',
   './index.html',
   './there_is_are.html',
   './everything_about_food.html',
   './big_small.html',
+  './where_is_the_cat.html',
+  './dress_for_the_weather.html',
+  './my_day_and_clock.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
