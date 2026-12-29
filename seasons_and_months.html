@@ -164,6 +164,7 @@
     box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
   }
 
+  .stat-pill.errors { background: var(--bad-bg); color: #991b1b; border-color: #fca5a5; }
   .stat-pill {
     display: inline-flex;
     align-items: center;
@@ -486,6 +487,7 @@
       <button class="mode-btn" id="mode-holidays" type="button">🎉 Свята та події</button>
     </div>
     <span class="stat-pill" id="stat-score">✓ 0 / 12</span>
+    <span class="stat-pill errors" aria-live="polite">Помилки: <span id="stat-errors">0</span></span>
   </div>
 
   <main class="stage">
@@ -565,6 +567,7 @@
     <div class="victory-emoji">🗓️🌈🎉</div>
     <h2 class="victory-title">Чудово!</h2>
     <p class="victory-sub" id="victory-sub">Ви правильно розподілили всі місяці!</p>
+    <div id="final-errors"></div>
     <div class="action-row">
       <button class="secondary-btn" id="btn-replay" type="button">Ще раз</button>
       <button class="primary-btn" id="btn-switch-mode" type="button">Спробувати свята</button>
@@ -765,6 +768,8 @@ let answered = false;
 
 const modeMonthsBtn = document.getElementById('mode-months');
 const modeHolidaysBtn = document.getElementById('mode-holidays');
+let mistakes = 0;
+const statErrors = document.getElementById('stat-errors');
 const statScore = document.getElementById('stat-score');
 const promptEmoji = document.getElementById('prompt-emoji');
 const promptTitle = document.getElementById('prompt-title');
@@ -784,6 +789,8 @@ function setMode(newMode) {
   idx = 0;
   score = 0;
   victoryOverlay.classList.remove('open');
+  mistakes = 0;
+  statErrors.textContent = mistakes;
   statScore.textContent = `✓ 0 / ${order.length}`;
   loadRound();
 }
@@ -827,6 +834,7 @@ function handleSeasonPick(season, sliceEl) {
     void sliceEl.offsetWidth;
     sliceEl.classList.add('bad');
     feedbackEl.textContent = `Oh, no! Це не ${season}. Спробуйте ще!`;
+    statErrors.textContent = ++mistakes;
     feedbackEl.className = 'feedback no';
     playBad();
     speak('Oh, no! Try again.');
@@ -844,6 +852,7 @@ btnNext.addEventListener('click', () => {
       ? `Ви розподілили всі ${order.length} місяців!`
       : `Ви вгадали всі ${order.length} свят та подій!`;
     btnSwitchMode.textContent = mode === 'months' ? 'Спробувати свята' : 'Спробувати місяці';
+    document.getElementById('final-errors').textContent = 'Помилки: ' + mistakes;
     victoryOverlay.classList.add('open');
     playWin();
     launchConfetti(110);

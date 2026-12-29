@@ -437,6 +437,8 @@
   .overlay.open { display: flex; }
 
   .modal {
+    max-height: 100%;
+    overflow-y: auto;
     width: min(100%, 440px);
     background: var(--card);
     border-radius: 26px;
@@ -453,6 +455,7 @@
   .victory-title { margin: 0; font-size: 27px; font-weight: 900; }
   .victory-sub { margin: 0; font-size: 16px; color: var(--muted); }
 
+  .modal .primary-btn { text-decoration: none; flex-shrink: 0; }
   .primary-btn {
     border: none;
     border-radius: 14px;
@@ -637,6 +640,7 @@
     <div class="victory-emoji">🎒✨🎉</div>
     <h2 class="victory-title">Рюкзак зібрано!</h2>
     <p class="victory-sub" id="victory-sub">Ви правильно спакували всі 8 шкільних речей!</p>
+    <a class="primary-btn" href="index.html">На головну</a>
     <button class="primary-btn" id="btn-play-again" type="button">Зіграти ще раз</button>
   </div>
 </div>

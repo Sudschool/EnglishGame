@@ -198,6 +198,7 @@
   .listen-btn:hover { background: var(--accent-dark); }
   .listen-btn svg { width: 18px; height: 18px; }
 
+  .stat-pill.errors { background: var(--bad-bg); color: #991b1b; border-color: #fca5a5; }
   .stat-pill {
     display: inline-flex;
     align-items: center;
@@ -609,6 +610,7 @@
       Послухати
     </button>
     <span class="stat-pill" id="stat-score">🛍️ 0 / 8</span>
+    <span class="stat-pill errors" aria-live="polite">Помилки: <span id="stat-errors">0</span></span>
   </section>
 
   <main class="shop-grid">
@@ -653,6 +655,7 @@
     <div class="victory-emoji">🧸💰🎉</div>
     <h2 class="victory-title">Супер-касир!</h2>
     <p class="victory-sub">Ви успішно обслужили всіх 8 покупців!</p>
+    <div id="final-errors"></div>
     <button class="primary-btn" id="btn-play-again" type="button">Зіграти ще раз</button>
   </div>
 </div>
@@ -822,6 +825,8 @@ let solved = false;
 const custAvatar = document.getElementById('cust-avatar');
 const speechEn = document.getElementById('speech-en');
 const speechUa = document.getElementById('speech-ua');
+let mistakes = 0;
+const statErrors = document.getElementById('stat-errors');
 const statScore = document.getElementById('stat-score');
 const priceTag = document.getElementById('price-tag');
 const toyEmoji = document.getElementById('toy-emoji');
@@ -867,6 +872,8 @@ function startGame() {
   order = shuffle(TOYS);
   idx = 0;
   victoryOverlay.classList.remove('open');
+  mistakes = 0;
+  statErrors.textContent = mistakes;
   statScore.textContent = `🛍️ 0 / ${order.length}`;
   loadRound();
 }
@@ -924,6 +931,7 @@ function checkPayment() {
     void regZone.offsetWidth;
     regZone.classList.add('bad');
     feedbackEl.textContent = `Oh, no! Ще потрібно £${need}!`;
+    statErrors.textContent = ++mistakes;
     feedbackEl.className = 'feedback no';
     playBad();
     speak(`Oh, no! You need ${need} more pounds.`);
@@ -934,6 +942,7 @@ function checkPayment() {
     void regZone.offsetWidth;
     regZone.classList.add('bad');
     feedbackEl.textContent = `Oh, no! Забагато на £${over}. Натисніть на монету на касі, щоб прибрати!`;
+    statErrors.textContent = ++mistakes;
     feedbackEl.className = 'feedback no';
     playBad();
     speak("Oh, no! That's too much.");
@@ -1008,6 +1017,7 @@ btnClear.addEventListener('click', () => {
 btnPay.addEventListener('click', checkPayment);
 btnNext.addEventListener('click', () => {
   if (idx + 1 >= order.length) {
+    document.getElementById('final-errors').textContent = 'Помилки: ' + mistakes;
     victoryOverlay.classList.add('open');
     playWin();
     launchConfetti(110);
