@@ -219,6 +219,7 @@
     .routine-badge { flex-wrap: wrap; }
     .adj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .card-art { vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -294,15 +295,15 @@
           <circle cx="160" cy="160" r="136" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>
           <!-- Ticks & numbers populated by JS -->
           <g id="clock-marks"></g>
-          <!-- Hour hand (short, blue) -->
-          <g id="hour-hand" class="hand-handle">
-            <line x1="160" y1="160" x2="160" y2="92" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
-            <circle cx="160" cy="92" r="15" fill="transparent"/>
-          </g>
           <!-- Minute hand (long, red) -->
           <g id="min-hand" class="hand-handle">
             <line x1="160" y1="160" x2="160" y2="54" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
             <circle cx="160" cy="54" r="16" fill="transparent"/>
+          </g>
+          <!-- Hour hand (short, blue) -->
+          <g id="hour-hand" class="hand-handle">
+            <line x1="160" y1="160" x2="160" y2="92" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="160" cy="92" r="15" fill="transparent"/>
           </g>
           <!-- Center pin -->
           <circle cx="160" cy="160" r="10" fill="#1e293b"/>
@@ -368,7 +369,9 @@
   </main>
 </div>
 
+<script src="card-art.js"></script>
 <script>
+
 const TASKS = [
   { h: 7,  m: 0,  emoji: '🌅', timeText: "It's seven o'clock.",       routine: 'I wake up at seven o’clock.',          say: "It's seven o'clock. I wake up at seven o'clock." },
   { h: 7,  m: 30, emoji: '🥞', timeText: "It's half past seven.",     routine: 'I have breakfast at half past seven.', say: "It's half past seven. I have breakfast at half past seven." },
@@ -626,7 +629,7 @@ function loadRound() {
   btnCheck.style.display = '';
   clockWrap.classList.remove('is-ok', 'is-wrong');
   const t = order[idx];
-  routineEmoji.textContent = t.emoji;
+  routineEmoji.innerHTML = cardArt(t.emoji);
   updatePills();
 
   if (mode === 'set') {

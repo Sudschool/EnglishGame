@@ -895,11 +895,13 @@ const finishDrag = (e) => {
   room.classList.remove('show-hints');
   try { catEl.releasePointerCapture(e.pointerId); } catch (_) {}
 
-  if (activeZone) {
+  if (activeZone && e.type === "pointerup") {
     const chosen = activeZone.spot;
     activeZone = null;
     checkDrop(chosen);
   } else {
+    activeZone?.el.classList.remove("is-hover");
+    activeZone = null;
     placeCat(HOME_POS);
   }
 };
