@@ -979,6 +979,39 @@
     }
   }
 
+
+  /* === Board grid polish (exact 7x8 square cells, zero cropping) === */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    max-width: min(100%, calc((100vh - 134px) * 7 / 8), 640px);
+    max-height: 100%;
+    aspect-ratio: 7 / 8;
+    margin: auto;
+    align-content: center;
+  }
+  .tile {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: auto;
+  }
+  .tile img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 1px;
+  }
+  @media (max-width: 900px) {
+    .board {
+      max-width: min(100%, 540px);
+      height: auto;
+      gap: 4px;
+    }
+  }
+
 </style>
 <meta name="theme-color" content="#f4f7fb">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1630,6 +1663,79 @@ const ASSETS = {"title":"data:image/webp;base64,UklGRni1AABXRUJQVlA4IGy1AACQ2gGd
     });
   }
 
+  
+  /* === Soft female English voice (Web Speech API) === */
+  let cachedFemaleVoice = null;
+  let speakTimer = null;
+
+  function pickSoftFemaleVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    const preferredNames = [
+      'samantha', 'karen', 'moira', 'tessa', 'victoria', 'serena', 'fiona',
+      'ava', 'allison', 'emma', 'susan', 'zoe', 'libby', 'sonia', 'aria',
+      'jenny', 'zira', 'google uk english female', 'google us english',
+      'kate', 'amy', 'joanna', 'salli', 'ivy', 'kimberly', 'kendra', 'female'
+    ];
+    const english = voices.filter(function (v) { return /^en(-|_|$)/i.test(v.lang); });
+    const pool = english.length ? english : voices;
+
+    for (let i = 0; i < preferredNames.length; i++) {
+      const key = preferredNames[i];
+      const hit = pool.find(function (v) { return v.name.toLowerCase().includes(key); });
+      if (hit) return hit;
+    }
+    const uk = pool.find(function (v) { return /^en-gb/i.test(v.lang); });
+    return uk || pool[0] || null;
+  }
+
+  function warmVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedFemaleVoice = pickSoftFemaleVoice();
+  }
+
+  if ('speechSynthesis' in window) {
+    warmVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = warmVoices;
+    }
+  }
+
+  function stopSpeech() {
+    if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  function speakEnglish(text, delayMs) {
+    if (!soundEnabled || !text || !('speechSynthesis' in window)) return;
+    stopSpeech();
+    const run = function () {
+      try {
+        const u = new SpeechSynthesisUtterance(String(text));
+        const v = cachedFemaleVoice || pickSoftFemaleVoice();
+        if (v) {
+          u.voice = v;
+          u.lang = v.lang;
+        } else {
+          u.lang = 'en-GB';
+        }
+        u.rate = 0.88;
+        u.pitch = 1.08;
+        u.volume = 1;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    if (delayMs && delayMs > 0) {
+      speakTimer = setTimeout(run, delayMs);
+    } else {
+      run();
+    }
+  }
+
   function handleAnswer(clickedBtn, isCorrect) {
     if (!awaitingAnswer || isAnimating) return;
     awaitingAnswer = false;
@@ -1646,8 +1752,10 @@ const ASSETS = {"title":"data:image/webp;base64,UklGRni1AABXRUJQVlA4IGy1AACQ2gGd
       clearEmotionFx();
       void bigCard.offsetWidth;
       bigCard.classList.add('is-celebrate');
+      const correctWord = TILE_WORDS[pos] || '';
       sfxApplause();
       launchFireworks(6);
+      if (correctWord) speakEnglish(correctWord, 240);
     } else {
       clickedBtn.classList.add('is-wrong');
       const correctWord = TILE_WORDS[pos] || '';
@@ -1660,6 +1768,7 @@ const ASSETS = {"title":"data:image/webp;base64,UklGRni1AABXRUJQVlA4IGy1AACQ2gGd
       updateScores();
       sfxDisappoint();
       triggerSadEmotion();
+      if (correctWord) speakEnglish('Oh, no! ' + correctWord, 300);
     }
 
     // Unlock Roll button ONLY after an answer has been chosen
@@ -1787,6 +1896,7 @@ const ASSETS = {"title":"data:image/webp;base64,UklGRni1AABXRUJQVlA4IGy1AACQ2gGd
     iconSoundOn.style.display = soundEnabled ? 'block' : 'none';
     iconSoundOff.style.display = soundEnabled ? 'none' : 'block';
     btnSound.setAttribute('aria-pressed', String(soundEnabled));
+    if (!soundEnabled) stopSpeech();
     const label = btnSound.querySelector('.label');
     if (label) label.textContent = soundEnabled ? 'Звук' : 'Без звуку';
   }
