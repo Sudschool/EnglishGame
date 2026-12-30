@@ -370,6 +370,7 @@
 </div>
 
 <script src="card-art.js"></script>
+<script src="task-sets.js"></script>
 <script>
 
 const TASKS = [
@@ -618,7 +619,18 @@ function updatePills() {
 
 function startGame() {
   winOverlay.classList.remove('open');
-  order = shuffle(TASKS);
+  const set = nextTaskSet(mode);
+  const times = [null, [6, 7, 8, 12, 4, 5, 6, 9], [7, 8, 9, 1, 3, 4, 7, 8]][set];
+  const minutes = [null, [30, 0, 15, 0, 30, 0, 15, 30], [15, 15, 0, 15, 30, 15, 0, 30]][set];
+  order = shuffle(TASKS.map((task, i) => {
+    if (!set) return task;
+    const h = times[i], m = minutes[i];
+    const hour = 'one two three four five six seven eight nine ten eleven twelve'.split(' ')[h - 1];
+    const time = m === 0 ? hour + " o'clock" : (m === 15 ? 'quarter past ' : 'half past ') + hour;
+    const timeText = "It's " + time + '.';
+    const routine = task.routine.split(' at ')[0] + ' at ' + time + '.';
+    return { ...task, h, m, timeText, routine, say: timeText + ' ' + routine };
+  }));
   idx = 0; errors = 0;
   loadRound();
 }
@@ -656,7 +668,7 @@ function loadRound() {
 function buildQuiz(t) {
   quizPanel.innerHTML = '';
   quizPanel.classList.add('visible');
-  const uniqPhrases = [...new Set(TASKS.map(x => x.timeText))].filter(p => p !== t.timeText);
+  const uniqPhrases = [...new Set(order.map(x => x.timeText))].filter(p => p !== t.timeText);
   const options = shuffle([t.timeText, ...shuffle(uniqPhrases).slice(0, 3)]);
   options.forEach(opt => {
     const b = document.createElement('button');

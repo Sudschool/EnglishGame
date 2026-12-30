@@ -296,6 +296,7 @@
 </div>
 
 <script src="touch-drag.js"></script>
+<script src="task-sets.js"></script>
 <script>
 const COLOURS = [
   { id: 'red',    hex: '#ef4444', stroke: '#991b1b' },
@@ -456,7 +457,10 @@ function makeAllCombos() {
 
 function startGame() {
   winOverlay.classList.remove('open');
-  rounds = shuffle(makeAllCombos()).slice(0, TOTAL_ROUNDS);
+  const set = nextTaskSet();
+  rounds = shuffle(makeAllCombos().filter(t =>
+    (COLOURS.indexOf(t.colour) + SHAPES.indexOf(t.shape)) % 3 === set
+  )).slice(0, TOTAL_ROUNDS);
   idx = 0; errors = 0;
   loadRound();
 }

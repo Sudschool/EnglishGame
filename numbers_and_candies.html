@@ -398,6 +398,7 @@
 
 <script src="card-art.js"></script>
 <script src="touch-drag.js"></script>
+<script src="task-sets.js"></script>
 <script>
 
 const WORDS = {
@@ -570,16 +571,13 @@ function addCandy(emoji) {
   renderJar();
 }
 
-function makeMathRound() {
-  const isPlus = Math.random() < 0.65;
-  let a, b, ans;
+function makeMathRound(isPlus, a) {
+  let b, ans;
   if (isPlus) {
-    a = 1 + Math.floor(Math.random() * 12);
     b = 1 + Math.floor(Math.random() * (20 - a));
     ans = a + b;
     return { a, b, op: '+', opWord: 'plus', ans, text: `${cap(WORDS[a])} + ${WORDS[b]} = ?`, say: `${WORDS[a]} plus ${WORDS[b]} equals what?`, sayFull: `${WORDS[a]} plus ${WORDS[b]} equals ${WORDS[ans]}!` };
   } else {
-    a = 4 + Math.floor(Math.random() * 17);
     b = 1 + Math.floor(Math.random() * (a - 1));
     ans = a - b;
     return { a, b, op: '−', opWord: 'minus', ans, text: `${cap(WORDS[a])} − ${WORDS[b]} = ?`, say: `${WORDS[a]} minus ${WORDS[b]} equals what?`, sayFull: `${WORDS[a]} minus ${WORDS[b]} equals ${WORDS[ans]}!` };
@@ -595,9 +593,14 @@ function startGame() {
   winOverlay.classList.remove('open');
   idx = 0; errors = 0;
   if (mode === 'jar') {
-    rounds = shuffle(Object.keys(WORDS).map(Number)).slice(0, TOTAL_ROUNDS);
+    const set = nextTaskSet(mode);
+    rounds = shuffle(Object.keys(WORDS).map(Number).filter(n => n % 3 !== set)).slice(0, TOTAL_ROUNDS);
   } else {
-    rounds = Array.from({ length: TOTAL_ROUNDS }, () => makeMathRound());
+    const plusCount = [5, 3, 4][nextTaskSet(mode)];
+    const values = Object.keys(WORDS).map(Number);
+    const plus = shuffle(values.filter(n => n <= 12)).slice(0, plusCount);
+    const minus = shuffle(values.filter(n => n >= 4)).slice(0, TOTAL_ROUNDS - plusCount);
+    rounds = shuffle([...plus.map(a => makeMathRound(true, a)), ...minus.map(a => makeMathRound(false, a))]);
   }
   loadRound();
 }

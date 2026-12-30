@@ -288,12 +288,12 @@
       </button>
       <div>
         <div id="prompt-title" class="prompt-title">It’s <span id="weather-chip" class="weather-chip">sunny</span>!</div>
-        <div id="prompt-sub" class="prompt-sub">Обери або перетягни 4 речі, які підходять для цієї погоди</div>
+        <div id="prompt-sub" class="prompt-sub">Обери або перетягни 5 речей, які підходять для цієї погоди</div>
       </div>
     </div>
     <div class="stats">
       <span id="pill-scene" class="pill" style="background:#e0f2fe; color:#0369a1;">Погода: 1 / 3</span>
-      <span id="pill-items" class="pill pill-ok">Одяг: 0 / 4</span>
+      <span id="pill-items" class="pill pill-ok">Одяг: 0 / 5</span>
       <span id="pill-err" class="pill pill-err">Помилок: 0</span>
       <button id="btn-next" class="btn-next" type="button">Далі →</button>
     </div>
@@ -411,12 +411,17 @@
           <path d="M408 164 Q425 178 442 164" fill="none" stroke="#5c3612" stroke-width="3.8" stroke-linecap="round"/>
 
           <!-- === WORN CLOTHING LAYERS === -->
-          <!-- SUNNY: T-shirt, shorts, cap, sunglasses -->
+          <!-- SUNNY: T-shirt, light trousers, sandals, cap, sunglasses -->
           <g id="worn-tshirt" class="clothing-layer">
             <path d="M372 206 L346 232 L368 250 L382 232 L382 300 L468 300 L468 232 L482 250 L504 232 L478 206 Q425 224 372 206 Z" fill="#facc15" stroke="#854d0e" stroke-width="4" stroke-linejoin="round"/>
           </g>
-          <g id="worn-shorts" class="clothing-layer">
-            <path d="M382 292 L468 292 L472 346 L432 346 L425 322 L418 346 L378 346 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>
+          <g id="worn-trousers" class="clothing-layer" stroke="#0369a1" stroke-width="4" stroke-linejoin="round">
+            <path d="M382 292H468L464 378H428L425 322L422 378H386Z" fill="#67e8f9"/>
+            <path d="M383 303H467 M386 369H422 M428 369H464 M386 306L399 317 M464 306L451 317" fill="none"/>
+          </g>
+          <g id="worn-sandals" class="clothing-layer" stroke="#7c2d12" stroke-width="2.5" stroke-linejoin="round">
+            <ellipse cx="404" cy="388" rx="23" ry="12" fill="#ffd1a1"/><path d="M382 390Q404 404 426 390V395Q404 408 382 395Z M394 378L391 395L399 398L402 377Z M410 377L407 398L415 396L418 379Z" fill="#f97316"/>
+            <g transform="translate(42 0)"><ellipse cx="404" cy="388" rx="23" ry="12" fill="#ffd1a1"/><path d="M382 390Q404 404 426 390V395Q404 408 382 395Z M394 378L391 395L399 398L402 377Z M410 377L407 398L415 396L418 379Z" fill="#f97316"/></g>
           </g>
           <g id="worn-sunglasses" class="clothing-layer">
             <rect x="387" y="135" width="32" height="22" rx="8" fill="#0f172a" stroke="#000" stroke-width="3"/>
@@ -430,7 +435,7 @@
             <path d="M402 114 Q455 110 498 122 Q462 130 402 122 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3.5"/>
           </g>
 
-          <!-- RAINY: jeans, boots, raincoat, umbrella -->
+          <!-- RAINY: jeans, boots, raincoat, umbrella, rain hat -->
           <g id="worn-jeans" class="clothing-layer">
             <path d="M382 292 L468 292 L462 378 L428 378 L425 322 L422 378 L388 378 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>
           </g>
@@ -443,13 +448,18 @@
             <line x1="425" y1="204" x2="425" y2="328" stroke="#a16207" stroke-width="3.5"/>
             <circle cx="436" cy="240" r="4" fill="#92400e"/><circle cx="436" cy="272" r="4" fill="#92400e"/><circle cx="436" cy="304" r="4" fill="#92400e"/>
           </g>
+          <g id="worn-rainhat" class="clothing-layer" stroke="#854d0e" stroke-width="4" stroke-linejoin="round"><path d="M377 119Q382 79 425 79Q468 79 473 119Z" fill="#facc15"/><path d="M378 111H472L484 125Q425 118 366 125Z" fill="#f59e0b"/></g>
           <g id="worn-umbrella" class="clothing-layer">
             <line x1="508" y1="286" x2="508" y2="112" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
             <path d="M412 118 Q508 26 570 118 Q544 106 528 118 Q508 106 488 118 Q468 106 448 118 Q428 106 412 118 Z" fill="#a855f7" stroke="#581c87" stroke-width="4" stroke-linejoin="round"/>
             <path d="M460 112 Q508 42 544 112" fill="none" stroke="#f0abfc" stroke-width="4"/>
           </g>
 
-          <!-- SNOWY: coat, scarf, hat, gloves -->
+          <!-- SNOWY: coat, scarf, hat, gloves, snow trousers -->
+          <g id="worn-snowpants" class="clothing-layer" stroke="#4c1d95" stroke-width="4" stroke-linejoin="round">
+            <path d="M382 292H468L464 378H428L425 322L422 378H386Z" fill="#a78bfa"/>
+            <path d="M383 303H467 M386 369H422 M428 369H464 M385 344H423 M427 344H465 M386 357H423 M427 357H464" fill="none"/>
+          </g>
           <g id="worn-coat" class="clothing-layer">
             <path d="M372 200 L338 258 L360 272 L380 236 L372 332 L478 332 L470 236 L490 272 L512 258 L478 200 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>
             <line x1="425" y1="202" x2="425" y2="332" stroke="#93c5fd" stroke-width="4"/>
@@ -489,19 +499,24 @@
     </section>
 
     <aside class="wardrobe-card">
-      <div class="wardrobe-title">Гардероб — натисни правильні речі (4)</div>
+      <div class="wardrobe-title">Гардероб — натисни правильні речі (5)</div>
       <div id="items-grid" class="items-grid"></div>
     </aside>
   </main>
 </div>
 
 <script src="touch-drag.js"></script>
+<script src="task-sets.js"></script>
 <script>
+const OUTFIT_SIZE = 5;
 const ITEMS = {
   cap:        { label: 'a cap',        weather: 'sunny', svg: `<svg viewBox="0 0 80 64"><path d="M14 40 Q18 14 42 14 Q62 14 66 40 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3.5"/><path d="M30 38 Q56 34 74 44 Q58 50 30 44 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/></svg>` },
   sunglasses: { label: 'sunglasses',   weather: 'sunny', svg: `<svg viewBox="0 0 80 64"><rect x="6" y="20" width="28" height="22" rx="7" fill="#0f172a" stroke="#000" stroke-width="3"/><rect x="46" y="20" width="28" height="22" rx="7" fill="#0f172a" stroke="#000" stroke-width="3"/><line x1="34" y1="28" x2="46" y2="28" stroke="#0f172a" stroke-width="4"/><line x1="12" y1="26" x2="21" y2="35" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/><line x1="52" y1="26" x2="61" y2="35" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>` },
   tshirt:     { label: 'a T-shirt',    weather: 'sunny', svg: `<svg viewBox="0 0 80 64"><path d="M22 10 L6 24 L16 34 L22 26 L22 56 L58 56 L58 26 L64 34 L74 24 L58 10 Q40 20 22 10 Z" fill="#facc15" stroke="#854d0e" stroke-width="3.5" stroke-linejoin="round"/></svg>` },
-  shorts:     { label: 'shorts',       weather: 'sunny', svg: `<svg viewBox="0 0 80 64"><path d="M14 14 L66 14 L70 50 L44 50 L40 34 L36 50 L10 50 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/></svg>` },
+  trousers: { label: 'light trousers', weather: 'sunny', svg: `<svg viewBox="0 0 80 64"><path d="M19 5H61L58 59H43L40 24L37 59H22Z" fill="#67e8f9" stroke="#0369a1" stroke-width="3"/><path d="M19 12H61M20 14L30 21M60 14L50 21" stroke="#0369a1" stroke-width="3"/></svg>` },
+  sandals: { label: 'sandals', weather: 'sunny', svg: `<svg viewBox="0 0 80 64" fill="#ffedd5" stroke="#7c2d12" stroke-width="3"><rect x="11" y="6" width="24" height="52" rx="12"/><rect x="45" y="6" width="24" height="52" rx="12"/><path fill="#f97316" d="M10 16H36V25H10Z M44 16H70V25H44Z M10 33H36V42H10Z M44 33H70V42H44Z"/></svg>` },
+  rainhat: { label: 'a rain hat', weather: 'rainy', svg: `<svg viewBox="360 65 130 75" stroke="#854d0e" stroke-width="5" stroke-linejoin="round"><path d="M377 119Q382 79 425 79Q468 79 473 119Z" fill="#facc15"/><path d="M378 111H472L484 125Q425 118 366 125Z" fill="#f59e0b"/></svg>` },
+  snowpants: { label: 'snow trousers', weather: 'snowy', svg: `<svg viewBox="0 0 80 64" stroke="#4c1d95" stroke-width="3"><path d="M17 5H63L62 59H43L40 24L37 59H18Z" fill="#a78bfa"/><path d="M17 12H63 M18 35H39 M41 35H62 M18 45H38 M42 45H62 M18 53H37 M43 53H62"/></svg>` },
   raincoat:   { label: 'a raincoat',   weather: 'rainy', svg: `<svg viewBox="0 0 80 64"><path d="M24 8 L8 28 L18 36 L24 24 L20 56 L60 56 L56 24 L62 36 L72 28 L56 8 Z" fill="#facc15" stroke="#a16207" stroke-width="3.5" stroke-linejoin="round"/><line x1="40" y1="10" x2="40" y2="56" stroke="#a16207" stroke-width="3"/></svg>` },
   umbrella:   { label: 'an umbrella',  weather: 'rainy', svg: `<svg viewBox="0 0 80 64"><path d="M10 34 Q40 2 70 34 Q58 28 50 34 Q40 28 30 34 Q20 28 10 34 Z" fill="#a855f7" stroke="#581c87" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 34 L40 52 Q40 58 32 58" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/></svg>` },
   boots:      { label: 'boots',        weather: 'rainy', svg: `<svg viewBox="0 0 80 64"><path d="M16 14 L34 14 L34 46 Q42 48 40 54 L14 54 L14 14 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/><path d="M46 14 L64 14 L64 46 Q72 48 70 54 L44 54 L44 14 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/></svg>` },
@@ -511,6 +526,105 @@ const ITEMS = {
   hat:        { label: 'a winter hat', weather: 'snowy', svg: `<svg viewBox="0 0 80 64"><path d="M16 44 Q20 14 40 14 Q60 14 64 44 Z" fill="#ec4899" stroke="#831843" stroke-width="3.5"/><rect x="12" y="38" width="56" height="14" rx="7" fill="#fbcfe8" stroke="#831843" stroke-width="3"/><circle cx="40" cy="11" r="8" fill="#fbcfe8" stroke="#831843" stroke-width="3"/></svg>` },
   gloves:     { label: 'gloves',       weather: 'snowy', svg: `<svg viewBox="0 0 80 64"><path d="M14 26 Q14 14 24 14 Q34 14 34 26 L34 46 L14 46 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><path d="M46 26 Q46 14 56 14 Q66 14 66 26 L66 46 L46 46 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><rect x="12" y="42" width="24" height="8" rx="4" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/><rect x="44" y="42" width="24" height="8" rx="4" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/></svg>` }
 };
+
+// One SVG per new garment, shared by its wardrobe card and the character.
+const wardrobe = {};
+function garment(key, label, viewBox, art) {
+  const layer = document.getElementById('worn-' + key);
+  if (!wardrobe[key]) wardrobe[key] = [{ ...ITEMS[key], art: layer.innerHTML }];
+  const shape = '<g stroke="#28344a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + art + '</g>';
+  const icon = key === 'gloves'
+    ? shape.replace('translate(850 0)', 'translate(750 0)')
+    : shape;
+  wardrobe[key].push({ weather: ITEMS[key].weather, label, art: shape,
+    svg: '<svg viewBox="' + viewBox + '">' + icon + '</svg>' });
+}
+
+function path(d, fill = 'none') {
+  return '<path d="' + d + '" fill="' + fill + '"/>';
+}
+function pair(art) {
+  return art + '<g transform="translate(850 0) scale(-1 1)">' + art + '</g>';
+}
+function trousers(key, label, color, detail) {
+  garment(key, label, '374 282 102 105',
+    path('M382 292H468L465 378H428L425 322L422 378H385Z', color) +
+    path('M383 302H467M425 302V317') + detail);
+}
+
+trousers('trousers', 'linen trousers', '#ffe0a3', path('M385 308L403 321M465 308L447 321M389 368H419M431 368H461'));
+trousers('trousers', 'cargo trousers', '#a3ca75', pair(path('M385 327H406V349H385ZM385 333H406', '#86ad57')));
+trousers('jeans', 'rain trousers', '#14b8a6', pair(path('M386 340H423V349H386Z', '#fef9c3')));
+trousers('jeans', 'dark jeans', '#475569', path('M383 305Q405 306 405 319M467 305Q445 306 445 319M420 304V320', '#94a3b8'));
+trousers('snowpants', 'ski trousers', '#f97316', pair(path('M388 337H419V361H388Z', '#ffcf88')));
+trousers('snowpants', 'padded trousers', '#0e948b', pair(path('M386 342H423M386 353H422M386 365H421')));
+
+garment('cap', 'a sun hat', '349 65 152 75', path('M380 115C380 63 470 63 470 115Z', '#fde68a') +
+  path('M382 104H471L474 117H380Z', '#ef6461') + path('M355 122Q425 99 495 122Q425 136 355 122Z', '#fcd34d'));
+garment('cap', 'a visor', '363 87 135 51', path('M378 107Q426 92 472 107L475 120H376Z', '#2dd4bf') +
+  path('M394 117Q452 110 491 123Q428 134 394 117Z', '#14b8a6'));
+garment('sunglasses', 'round sunglasses', '380 120 90 49',
+  path('M417 144H433') + pair('<circle cx="403" cy="145" r="17" fill="#312e81" stroke="#ed4899" stroke-width="5"/>' + path('M397 141L402 136', 'none')));
+garment('sunglasses', 'sports sunglasses', '378 122 94 48',
+  path('M383 135L467 135L460 155H436L425 144L414 155H390Z', '#164e63') + path('M400 139L406 146M444 139L450 146'));
+garment('tshirt', 'a striped top', '340 192 170 115',
+  path('M372 206L346 232L368 250L382 232V300H468V232L482 250L504 232L478 206Q425 232 372 206Z', '#fff') +
+  path('M383 234H467V246H383ZM383 262H467V274H383Z', '#3b82f6'));
+garment('tshirt', 'a polo shirt', '340 192 170 115',
+  path('M372 206L346 232L368 250L382 232V300H468V232L482 250L504 232L478 206Z', '#fb7185') +
+  path('M396 204L425 213L454 204L443 232L425 215L407 232Z', '#fff') + path('M425 217V244'));
+garment('sandals', 'trainers', '370 358 110 52', pair(path('M388 369H420L425 399H378Q374 381 388 381Z', '#f8fafc') +
+  path('M377 392H424V400H378Z', '#38bdf8') + path('M391 376H405M390 382H404')));
+garment('sandals', 'canvas shoes', '370 358 110 52', pair(path('M387 375Q400 383 420 373L425 399H378Q375 383 387 375Z', '#f43f5e') +
+  path('M378 393H424V400H378ZM380 392Q384 379 396 390Z', '#fff')));
+
+garment('rainhat', 'a bucket hat', '360 66 130 70', path('M387 84H463L473 115H377Z', '#2dd4bf') +
+  path('M377 107H473L485 126Q425 118 365 126Z', '#0d9488'));
+garment('rainhat', 'a rain hood', '358 66 134 146',
+  path('M374 205Q345 76 425 75Q505 76 476 205L449 195Q498 115 425 110Q352 115 401 195Z', '#fb7185'));
+garment('raincoat', 'a poncho', '319 191 212 145', path('M380 203L325 272L355 276L378 262L360 323Q425 334 490 323L472 262L495 276L525 272L470 203Q425 222 380 203Z', '#f97316') +
+  path('M369 303Q425 314 481 303M425 214V242'));
+garment('raincoat', 'a rain jacket', '327 190 196 137', path('M376 203L331 266L358 277L383 239V317H467V239L492 277L519 266L474 203Z', '#fb7185') +
+  path('M425 203V317M391 276L411 290M459 276L439 290'));
+garment('boots', 'green wellies', '372 342 106 63', pair(path('M387 351H422V398H378Q373 382 387 377Z', '#10b981') +
+  path('M385 349H423V358H385Z', '#fef08a')));
+garment('boots', 'ankle boots', '372 355 106 52', pair(path('M386 363H421L424 399H377Q373 384 386 380Z', '#fbbf24') +
+  path('M378 393H424V400H378Z', '#78350f')));
+function umbrella(label, color, trim) {
+  garment('umbrella', label, '405 53 173 250', path('M508 104V280Q508 302 525 284') +
+    path('M412 118Q492 15 570 118Q547 104 530 118Q510 104 490 118Q470 104 450 118Q431 104 412 118Z', color) +
+    path('M450 118Q492 15 530 118Q510 104 490 118Q470 104 450 118Z', trim));
+}
+umbrella('a red umbrella', '#ef4444', '#fecaca');
+umbrella('a blue umbrella', '#2563eb', '#93c5fd');
+
+garment('coat', 'a parka', '326 190 198 150', path('M373 200L332 264L358 276L380 237L373 333H477L470 237L492 276L518 264L477 200Z', '#16a34a') +
+  path('M425 207V333M390 283H414V309H390ZM436 283H460V309H436Z', '#86efac'));
+garment('coat', 'a ski jacket', '326 190 198 150', path('M373 200L332 264L358 276L380 237V320H470V237L492 276L518 264L477 200Z', '#a78bfa') +
+  path('M380 237L425 261L470 237V254L425 278L380 254Z', '#fef3c7') + path('M425 205V320'));
+garment('hat', 'a beanie', '362 60 126 82', path('M374 128C374 58 476 58 476 128Z', '#f97316') +
+  path('M373 109H477V129H373Z', '#fed7aa') + path('M394 110V128M411 110V128M428 110V128M445 110V128M462 110V128'));
+garment('hat', 'earmuffs', '352 67 146 112', '<path d="M370 140C370 58 480 58 480 140" fill="none" stroke-width="10"/>' +
+  pair('<ellipse cx="374" cy="145" rx="14" ry="22" fill="#ec4899"/>'));
+garment('scarf', 'a striped scarf', '366 178 118 100', path('M389 208H412V270H389Z', '#2563eb') +
+  path('M383 189H467V214H383Z', '#60a5fa') + path('M390 230H412M390 246H412M403 190V214M441 190V214'));
+garment('scarf', 'a neck warmer', '369 174 112 63', path('M383 186Q425 195 467 186V218Q425 230 383 218Z', '#fde047') +
+  path('M384 203Q425 213 466 203'));
+garment('gloves', 'mittens', '317 251 116 66', pair(path('M334 266Q309 294 336 305Q354 311 358 293Q376 278 356 280L359 272Z', '#2563eb') +
+  path('M333 264L359 271L356 279L330 272Z', '#dbeafe')));
+garment('gloves', 'ski gloves', '317 251 116 66', pair(path('M332 268L358 275L365 288L357 292L350 305L326 298Z', '#fb7185') +
+  path('M332 278L355 284M337 290L334 299M346 292L343 301')));
+
+function chooseOutfits() {
+  for (const weather of WEATHERS) {
+    const set = nextTaskSet('outfit-' + weather.id);
+    for (const [key, variants] of Object.entries(wardrobe)) {
+      if (variants[0].weather !== weather.id) continue;
+      ITEMS[key] = variants[set];
+      document.getElementById('worn-' + key).innerHTML = variants[set].art;
+    }
+  }
+}
 
 const WEATHERS = [
   { id: 'sunny', label: 'sunny', say: "It's sunny! Dress for the weather." },
@@ -647,7 +761,7 @@ function tickFx() {
 
 function updateStats() {
   pillScene.textContent = `Погода: ${wIdx + 1} / ${wOrder.length}`;
-  pillItems.textContent = `Одяг: ${found} / 4`;
+  pillItems.textContent = `Одяг: ${found} / ${OUTFIT_SIZE}`;
   pillErr.textContent = `Помилок: ${errors}`;
 }
 
@@ -659,8 +773,18 @@ function clearClothing() {
 }
 
 function startGame() {
+  chooseOutfits();
   winOverlay.classList.remove('open');
-  wOrder = shuffle(WEATHERS);
+  const set = nextTaskSet();
+  const trips = [null, {
+    sunny: 'A hot day at the beach', rainy: 'A walk in the rain', snowy: 'A snowball fight'
+  }, {
+    sunny: 'A picnic in the sun', rainy: 'Puddles on the way to school', snowy: 'Let’s build a snowman'
+  }][set];
+  wOrder = shuffle(WEATHERS.map(w => {
+    const clue = trips ? trips[w.id] : '';
+    return { ...w, clue, say: clue ? clue + '! What should I wear?' : w.say };
+  }));
   wIdx = 0; errors = 0;
   loadWeather();
 }
@@ -675,13 +799,14 @@ function loadWeather() {
   ['sunny', 'rainy', 'snowy'].forEach(id => {
     document.getElementById('w-' + id).style.display = (id === w.id) ? 'block' : 'none';
   });
-  weatherChip.textContent = w.label;
+  weatherChip.previousSibling.textContent = w.clue ? '' : 'It’s ';
+  weatherChip.textContent = w.clue || w.label;
   weatherChip.className = 'weather-chip ' + w.id;
   updateStats();
 
-  // Build 8 wardrobe items: 4 right + 4 distractors
+  // Build 8 wardrobe items: 5 right + 3 distractors
   const rightKeys = Object.keys(ITEMS).filter(k => ITEMS[k].weather === w.id);
-  const wrongKeys = shuffle(Object.keys(ITEMS).filter(k => ITEMS[k].weather !== w.id)).slice(0, 4);
+  const wrongKeys = shuffle(Object.keys(ITEMS).filter(k => ITEMS[k].weather !== w.id)).slice(0, 8 - rightKeys.length);
   const shown = shuffle([...rightKeys, ...wrongKeys]);
 
   itemsGrid.innerHTML = '';
@@ -716,7 +841,7 @@ sceneCard.addEventListener('drop', e => {
 });
 
 function handlePick(btn, key, item, w) {
-  if (btn.disabled) return;
+  if (btn.disabled || found === OUTFIT_SIZE) return;
   ensureAudio();
   if (item.weather === w.id) {
     btn.disabled = true;
@@ -728,14 +853,16 @@ function handlePick(btn, key, item, w) {
     burst(24);
     speak(item.label, 140);
 
-    if (found === 4) {
+    if (found === OUTFIT_SIZE) {
       setTimeout(() => {
+        if (wOrder[wIdx] !== w) return;
         burst(38);
         speak(`Great! It's ${w.label}. You are ready!`, 200);
         if (wIdx + 1 < wOrder.length) {
           btnNext.classList.add('visible');
         } else {
           setTimeout(() => {
+            if (wOrder[wIdx] !== w) return;
             winSub.textContent = errors === 0
               ? 'Усі 3 погоди зібрано без жодної помилки!'
               : `Усі 3 погоди зібрано! Помилок: ${errors}.`;
@@ -754,7 +881,7 @@ function handlePick(btn, key, item, w) {
   }
 }
 
-btnNext.addEventListener('click', () => { if (wIdx + 1 < wOrder.length) { wIdx++; loadWeather(); } });
+btnNext.addEventListener('click', () => { if (found === OUTFIT_SIZE && wIdx + 1 < wOrder.length) { wIdx++; loadWeather(); } });
 btnSpeak.addEventListener('click', () => { ensureAudio(); speak(wOrder[wIdx].say); });
 btnRestart.addEventListener('click', startGame);
 btnPlayAgain.addEventListener('click', startGame);

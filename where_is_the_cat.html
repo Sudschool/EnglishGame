@@ -335,7 +335,7 @@
         </svg>
       </button>
       <div>
-        <div id="prompt-text" class="prompt-text">Put the cat <span class="prompt-prep">in</span> the box!</div>
+        <div id="prompt-text" class="prompt-text">${target.action} <span class="prompt-prep">in</span> the box!</div>
         <div id="prompt-sub" class="prompt-sub">Перетягніть котика в потрібне місце</div>
       </div>
     </div>
@@ -449,6 +449,7 @@
   <div id="quiz-panel" class="quiz-panel"></div>
 </div>
 
+<script src="task-sets.js"></script>
 <script>
 // Exact coordinates (% of 1000x560 room) and z-layer for every preposition!
 const SPOTS = [
@@ -731,7 +732,13 @@ function updatePills() {
 function startGame() {
   winOverlay.classList.remove('open');
   stopSpeech();
-  order = shuffle(SPOTS);
+  const set = nextTaskSet(mode);
+  const action = ['Put the cat', 'Move the kitten', 'Place the cat'][set];
+  const question = ['Where is the cat?', 'Where is the kitten?', 'Where is the cat hiding?'][set];
+  order = shuffle(SPOTS.map(s => ({
+    ...s, action, question, cmd: action + ' ' + s.phrase + '!',
+    sentence: ['The cat is ', 'The kitten is ', 'The cat is hiding '][set] + s.phrase + '.'
+  })));
   idx = 0;
   errors = 0;
   loadRound();
@@ -749,17 +756,17 @@ function loadRound() {
     catEl.classList.remove('is-locked');
     placeCat(HOME_POS);
     const objName = target.id.includes('table') ? 'the table' : 'the box';
-    promptText.innerHTML = `Put the cat <span class="prompt-prep">${target.prep}</span> ${objName}!`;
+    promptText.innerHTML = `${target.action} <span class="prompt-prep">${target.prep}</span> ${objName}!`;
     promptSub.textContent = 'Перетягніть котика (або натисніть на місце в кімнаті)';
     speak(target.cmd, 180);
   } else {
     catEl.classList.add('is-locked');
     placeCat(target, 'is-happy');
     const objName = target.id.includes('table') ? 'the table' : 'the box';
-    promptText.innerHTML = `Where is the cat? <span style="color:#64748b">(___ ${objName})</span>`;
+    promptText.innerHTML = `${target.question} <span style="color:#64748b">(___ ${objName})</span>`;
     promptSub.textContent = 'Оберіть правильний прийменник';
     buildQuizButtons(target);
-    speak('Where is the cat?', 180);
+    speak(target.question, 180);
   }
 }
 
@@ -790,7 +797,7 @@ function handleQuizAnswer(btn, isCorrect, target) {
     playOk();
     burstAtPercent(target.x, target.y, 32);
     catEl.classList.add('is-happy');
-    promptText.innerHTML = `The cat is <span class="prompt-prep">${target.prep}</span> ${target.id.includes('table') ? 'the table' : 'the box'}!`;
+    promptText.innerHTML = target.sentence.replace(' ' + target.prep + ' ', ' <span class="prompt-prep">' + target.prep + '</span> ');
     speak(target.sentence, 220);
   } else {
     btn.classList.add('is-wrong');
@@ -798,7 +805,7 @@ function handleQuizAnswer(btn, isCorrect, target) {
     errors++; updatePills();
     playWrong();
     catEl.classList.add('is-wrong');
-    promptText.innerHTML = `The cat is <span class="prompt-prep">${target.prep}</span> ${target.id.includes('table') ? 'the table' : 'the box'}!`;
+    promptText.innerHTML = target.sentence.replace(' ' + target.prep + ' ', ' <span class="prompt-prep">' + target.prep + '</span> ');
     speak('Oh, no! ' + target.sentence, 260);
   }
 
@@ -821,7 +828,7 @@ function checkDrop(spot) {
     placeCat(target, 'is-happy');
     playOk();
     burstAtPercent(target.x, target.y, 34);
-    promptText.innerHTML = `The cat is <span class="prompt-prep">${target.prep}</span> ${target.id.includes('table') ? 'the table' : 'the box'}!`;
+    promptText.innerHTML = target.sentence.replace(' ' + target.prep + ' ', ' <span class="prompt-prep">' + target.prep + '</span> ');
     promptSub.textContent = 'Молодець!';
     speak(target.sentence, 220);
     if (idx + 1 < order.length) {
@@ -914,7 +921,7 @@ btnSpeak.addEventListener('click', () => {
   const target = order[idx];
   if (!target) return;
   if (mode === 'drag') speak(roundSolved ? target.sentence : target.cmd);
-  else speak(roundSolved ? target.sentence : 'Where is the cat?');
+  else speak(roundSolved ? target.sentence : target.question);
 });
 
 btnNext.addEventListener('click', () => {

@@ -576,6 +576,7 @@
 </div>
 
 <script src="card-art.js"></script>
+<script src="task-sets.js"></script>
 <script>
 document.querySelectorAll('.slice-emoji').forEach(label => {
   const picture = new DOMParser().parseFromString(cardArt(label.textContent), 'text/html').querySelector('svg');
@@ -785,7 +786,25 @@ function setMode(newMode) {
   mode = newMode;
   modeMonthsBtn.classList.toggle('active', mode === 'months');
   modeHolidaysBtn.classList.toggle('active', mode === 'holidays');
-  order = shuffle(mode === 'months' ? MONTHS : HOLIDAYS);
+  const set = nextTaskSet(mode);
+  const events = [null, [
+    ['A snowman in January','Сніговик у січні'], ['A February ski trip','Лижна прогулянка в лютому'],
+    ['A March garden party','Свято в саду в березні'], ['A May picnic','Пікнік у травні'],
+    ['A June camp','Табір у червні'], ['An August swim','Купання в серпні'],
+    ['The first day of school in September','Початок навчання у вересні'], ['An October fair','Ярмарок у жовтні']
+  ], [
+    ['A December party','Свято у грудні'], ['A January holiday','Канікули в січні'],
+    ['An April garden','Сад у квітні'], ['A May flower show','Виставка квітів у травні'],
+    ['A July beach trip','Поїздка на пляж у липні'], ['Ice cream in June','Морозиво в червні'],
+    ['A September class trip','Екскурсія у вересні'], ['A pumpkin festival in October','Свято гарбуза у жовтні']
+  ]][set];
+  order = shuffle((mode === 'months' ? MONTHS : HOLIDAYS).map((item, i) => {
+    if (!set) return item;
+    if (mode !== 'months') return { ...item, emoji: (set === 1 ? ['⛄','❄️','🌱','🌸','☀️','🏖️','🎒','🎃'] : ['🎄','⛄','🌱','🌸','🏖️','🍦','🎒','🎃'])[i], label: events[i][0], ua: events[i][1] };
+    const neighbour = MONTHS[(i + (set === 1 ? 11 : 1)) % 12];
+    return { ...item, label: (set === 1 ? 'The month after ' : 'The month before ') + neighbour.label,
+      ua: set === 1 ? 'Який місяць наступний?' : 'Який місяць попередній?', answer: item.label };
+  }));
   idx = 0;
   score = 0;
   victoryOverlay.classList.remove('open');
@@ -819,8 +838,8 @@ function handleSeasonPick(season, sliceEl) {
     score++;
     statScore.textContent = `✓ ${score} / ${order.length}`;
     sliceEl.classList.add('ok');
-    const sentence = `${item.label} is in ${item.season}! It is ${w.text}.`;
-    feedbackEl.textContent = `Правильно! ${item.label} — ${item.season}!`;
+    const sentence = `${item.answer || item.label} is in ${item.season}! It is ${w.text}.`;
+    feedbackEl.textContent = `Правильно! ${item.answer || item.label} — ${item.season}!`;
     feedbackEl.className = 'feedback ok';
     weatherChip.textContent = `${w.icon} Погода: ${w.text} (${w.ua})`;
     weatherChip.style.display = 'inline-flex';

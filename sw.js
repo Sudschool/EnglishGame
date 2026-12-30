@@ -1,8 +1,9 @@
-const CACHE_NAME = 'english-game-v24';
+const CACHE_NAME = 'english-game-v27';
 const ASSETS = [
   './',
   './index.html',
   './card-art.js',
+  './task-sets.js',
   './touch-drag.js',
   './there_is_are.html',
   './everything_about_food.html',
